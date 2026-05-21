@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5A Student Leader Voting</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+    
+    :root {
+      --primary: #0066cc;
+      --secondary: #e6f2ff;
+      --accent: #ff6b6b;
+      --nota: #e74c3c;
+      --text: #2c3e50;
+      --light: #ffffff;
+      --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      --border-radius: 20px;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(-45deg, #e6f0ff, #f0f9ff, #e6f0ff, #f0f9ff);
+      background-size: 400% 400%;
+      color: var(--text);
+      animation: gradientBG 15s ease infinite;
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 60px;
+    }
+    
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    h1, h2 {
+      text-align: center;
+      margin: 10px 0;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+      animation: fadeIn 1s ease;
+    }
+    
+    h1 {
+      color: var(--primary);
+      font-size: 2rem;
+      margin-bottom: 5px;
+    }
+    
+    h2 {
+      color: var(--text);
+      font-size: 1.5rem;
+      margin-top: 0;
+      margin-bottom: 30px;
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 20px;
+      animation: slideUp 0.8s ease;
+    }
+    
+    .tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 30px;
+      animation: fadeIn 1.5s ease;
+    }
+    
+    .tab {
+      padding: 12px 25px;
+      background: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #7f8c8d;
+      transition: all 0.3s ease;
+      border-radius: var(--border-radius);
+      margin: 0 10px;
+      box-shadow: var(--shadow);
+    }
+    
+    .tab.active {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
+    }
+    
+    .tab:hover:not(.active) {
+      background: #ecf0f1;
+    }
+    
+    .tab-content {
+      display: none;
+      animation: fadeInUp 0.8s ease;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    .candidates {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 20px;
+    }
+    
+    .candidate {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      text-align: center;
+      width: 300px;
+      display: flex;
+      flex-direction: column;
+      height: 280px;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    
+    .candidate:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+    }
+    
+    .candidate-name {
+      font-size: 1.4rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+      min-height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .nota .candidate-name {
+      color: var(--nota);
+    }
+    
+    .candidate-position {
+      color: #7f8c8d;
+      font-weight: 500;
+      margin-bottom: 20px;
+      display: block;
+    }
+    
+    .vote-btn {
+      background: #2ecc71;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      width: 100%;
+      margin-top: auto;
+      font-size: 1rem;
+    }
+    
+    .vote-btn:hover {
+      background: #27ae60;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+    }
+    
+    .vote-btn.voted {
+      background: #e74c3c;
+    }
+    
+    .vote-btn.voted:hover {
+      background: #c0392b;
+      box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+    }
+    
+    .nota-btn {
+      background: var(--nota);
+    }
+    
+    .nota-btn:hover {
+      background: #c0392b;
+      box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4);
+    }
+    
+    .nota-container {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+    }
+    
+    .nota-candidate {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+      text-align: center;
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      height: 200px;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    
+    .results-container {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      margin-top: 20px;
+    }
+    
+    .result-item {
+      margin-bottom: 25px;
+    }
+    
+    .result-name {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    
+    .progress-bar {
+      height: 20px;
+      background: #ecf0f1;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+    }
+    
+    .progress {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), #2ecc71);
+      border-radius: var(--border-radius);
+      transition: width 1s ease;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+      color: white;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .nota-progress {
+      background: linear-gradient(90deg, var(--nota), #e74c3c);
+    }
+    
+    .total-votes {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 1.1rem;
+      color: #7f8c8d;
+    }
+    
+    .total-votes span {
+      font-weight: 600;
+      color: var(--text);
+      font-size: 1.3rem;
+    }
+    
+    .total-votes-home {
+      background: white;
+      padding: 15px;
+      border-radius: var(--border-radius);
+      margin: 30px 0 20px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+    
+    .total-votes-home span {
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 1.3rem;
+    }
+    
+    .success-message {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #2ecc71;
+      color: white;
+      padding: 15px 25px;
+      border-radius: var(--border-radius);
+      box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+      z-index: 1000;
+      animation: slideInRight 0.5s ease, fadeOut 0.5s ease 2.5s forwards;
+      display: none;
+    }
+    
+    .watermark {
+      position: fixed;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 12px;
+      color: rgba(0, 0, 0, 0.5);
+      animation: fadeIn 2s ease;
+    }
+    
+    .watermark a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+      transition: color 0.3s;
+    }
+    
+    .watermark a:hover {
+      color: #004080;
+      text-decoration: underline;
+    }
+    
+    /* Password Popup */
+    #password-popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.3s ease;
+    }
+    
+    #password-popup.active {
+      opacity: 1;
+      visibility: visible;
+    }
+    
+    .password-box {
+      background: white;
+      padding: 30px;
+      border-radius: var(--border-radius);
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+      width: 90%;
+      max-width: 400px;
+      text-align: center;
+      transform: scale(0.9);
+      transition: all 0.3s ease;
+    }
+    
+    #password-popup.active .password-box {
+      transform: scale(1);
+    }
+    
+    .password-box h3 {
+      margin-bottom: 20px;
+      color: var(--primary);
+    }
+    
+    .password-box input {
+      width: 100%;
+      padding: 12px 15px;
+      margin-bottom: 20px;
+      border: 2px solid #ddd;
+      border-radius: var(--border-radius);
+      font-size: 16px;
+      transition: all 0.3s;
+    }
+    
+    .password-box input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.2);
+      outline: none;
+    }
+    
+    .password-box button {
+      padding: 12px 25px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      width: 100%;
+    }
+    
+    .password-box button:hover {
+      background: #0056b3;
+      transform: translateY(-2px);
+    }
+    
+    /* Admin Controls */
+    .admin-section {
+      margin-top: 10px;
+      padding: 20px;
+      background: rgba(255, 255, 255, 0.8);
+      border-radius: var(--border-radius);
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      text-align: center;
+    }
+    
+    .admin-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: var(--border-radius);
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: var(--shadow);
+      width: 100%;
+      font-size: 1rem;
+      margin-bottom: 10px;
+    }
+    
+    .admin-btn:last-child {
+      margin-bottom: 0;
+    }
+    
+    .admin-btn.reset {
+      background: #3498db;
+    }
+    
+    .admin-btn.clear {
+      background: var(--accent);
+    }
+    
+    .admin-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    .admin-btn.reset:hover {
+      background: #2980b9;
+    }
+    
+    .admin-btn.clear:hover {
+      background: #e74c3c;
+    }
+    
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes slideInRight {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+    
+    @keyframes fadeOut {
+      from {
+        opacity: 1;
+      }
+      to {
+        opacity: 0;
+        transform: translateY(-20px);
+        display: none;
+        visibility: hidden;
+        height: 0;
+        padding: 0;
+      }
+    }
+    
+    @keyframes slideUp {
+      from { 
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to { 
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .candidates {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .candidate, .nota-candidate {
+        width: 100%;
+        max-width: 350px;
+      }
+      
+      .tabs {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .tab {
+        margin: 5px 0;
+        width: 80%;
+      }
+      
+      h1 {
+        font-size: 1.6rem;
+      }
+      
+      h2 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>HOLY FAMILY HIGHER SECONDARY SCHOOL RAJAPURAM</h1>
+    <h2>5A Student Leader Voting System</h2>
+
+    <div class="tabs">
+      <button class="tab active" onclick="openTab('vote')">Vote Now</button>
+      <button class="tab" onclick="showPasswordPopup('results')">View Results</button>
+      <button class="tab" onclick="showPasswordPopup('admin')">Admin</button>
+    </div>
+    
+    <div id="vote" class="tab-content active">
+      <div class="candidates">
+        <div class="candidate" onclick="playBeep()">
+          <h3 class="candidate-name">Edwin B Joseph</h3>
+          <span class="candidate-position">For Student Leader</span>
+          <button class="vote-btn" onclick="startVote('Edwin')" id="Edwin-btn">Vote for Edwin</button>
+        </div>
+        
+        <div class="candidate" onclick="playBeep()">
+          <h3 class="candidate-name">John Paul</h3>
+          <span class="candidate-position">For Student Leader</span>
+          <button class="vote-btn" onclick="startVote('John')" id="John-btn">Vote for John</button>
+        </div>
+        
+        <div class="candidate" onclick="playBeep()">
+          <h3 class="candidate-name">Arathi G</h3>
+          <span class="candidate-position">For Student Leader</span>
+          <button class="vote-btn" onclick="startVote('Arathi')" id="Arathi-btn">Vote for Arathi</button>
+        </div>
+        
+        <div class="candidate" onclick="playBeep()">
+          <h3 class="candidate-name">Pournima C</h3>
+          <span class="candidate-position">For Student Leader</span>
+          <button class="vote-btn" onclick="startVote('Pournima')" id="Pournima-btn">Vote for Pournima</button>
+        </div>
+      </div>
+
+      <div class="nota-container">
+        <div class="nota-candidate nota" onclick="playBeep()">
+          <h3 class="candidate-name">NOTA</h3>
+          <span class="candidate-position">(None of the Above)</span>
+          <button class="vote-btn nota-btn" onclick="startVote('nota')" id="nota-btn">Vote for NOTA</button>
+        </div>
+      </div>
+
+      <div class="total-votes-home">
+        Total Votes Submitted: <span id="total-votes-home">0</span>
+      </div>
+      
+      <div class="admin-section">
+        <button class="admin-btn reset" onclick="showPasswordPopup('resetVoting')">Reset Voting System</button>
+        <button class="admin-btn clear" onclick="showPasswordPopup('clearData')">Clear All Data</button>
+      </div>
+    </div>
+    
+    <div id="results" class="tab-content">
+      <div class="results-container">
+        <div class="result-item">
+          <div class="result-name">
+            <span>Edwin B Joseph</span>
+            <span id="Edwin-votes">0</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress" id="Edwin-progress" style="width: 0%">0%</div>
+          </div>
+        </div>
+        
+        <div class="result-item">
+          <div class="result-name">
+            <span>John Paul</span>
+            <span id="John-votes">0</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress" id="John-progress" style="width: 0%">0%</div>
+          </div>
+        </div>
+        
+        <div class="result-item">
+          <div class="result-name">
+            <span>Arathi G</span>
+            <span id="Arathi-votes">0</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress" id="Arathi-progress" style="width: 0%">0%</div>
+          </div>
+        </div>
+        
+        <div class="result-item">
+          <div class="result-name">
+            <span>Pournima C</span>
+            <span id="Pournima-votes">0</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress" id="Pournima-progress" style="width: 0%">0%</div>
+          </div>
+        </div>
+        
+        <div class="result-item">
+          <div class="result-name">
+            <span>NOTA (None of the Above)</span>
+            <span id="nota-votes">0</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress nota-progress" id="nota-progress" style="width: 0%">0%</div>
+          </div>
+        </div>
+        
+        <div class="total-votes">
+          Total Votes: <span id="total-votes">0</span>
+        </div>
+      </div>
+    </div>
+    
+    <div id="admin" class="tab-content">
+      <div class="admin-controls">
+        <h3>Admin Controls</h3>
+        <button class="admin-btn reset" onclick="showPasswordPopup('resetVoting')">Reset Voting System</button>
+        <button class="admin-btn clear" onclick="showPasswordPopup('clearData')">Clear All Data</button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="success-message" id="success-message">
+    Your vote has been cast successfully!
+  </div>
+  
+  <!-- Password Popup -->
+  <div id="password-popup">
+    <div class="password-box">
+      <h3 id="popup-title">Enter Admin Password</h3>
+      <input type="password" id="password-input" placeholder="Enter password">
+      <button onclick="verifyPassword()">Submit</button>
+    </div>
+  </div>
+  
+  <div class="watermark">
+    All rights reserved | Designed and Developed by <a href="https://www.instagram.com/pixelcodemedia.in/" target="_blank">Pixel Code Media</a>
+  </div>
+
+  <script>
+    // Voting data
+    let votes = {
+      Edwin: localStorage.getItem('EdwinVotes') ? parseInt(localStorage.getItem('EdwinVotes')) : 0,
+      Arathi: localStorage.getItem('ArathiVotes') ? parseInt(localStorage.getItem('ArathiVotes')) : 0,
+      John: localStorage.getItem('JohnVotes') ? parseInt(localStorage.getItem('JohnVotes')) : 0,
+      Pournima: localStorage.getItem('PournimaVotes') ? parseInt(localStorage.getItem('PournimaVotes')) : 0,
+      nota: localStorage.getItem('notaVotes') ? parseInt(localStorage.getItem('notaVotes')) : 0
+    };
+    
+    // Track if user has voted
+    let hasVoted = localStorage.getItem('hasVoted') === 'true';
+    let currentAction = null; // 'vote', 'results', 'resetVoting', 'clearData'
+    let currentVoteCandidate = null;
+    
+    // Initialize the page
+    document.addEventListener('DOMContentLoaded', function() {
+      updateResults();
+      if (hasVoted) {
+        disableVoteButtons();
+      }
+    });
+    
+    // Play beep sound
+function playBeep() {
+    try {
+        // Create audio context
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContext();
+        
+        // Create oscillator - square wave for sharper beep
+        const oscillator = audioCtx.createOscillator();
+        oscillator.type = 'square'; // Changed from 'sine' to 'square' for sharper sound
+        oscillator.frequency.setValueAtTime(1200, audioCtx.currentTime); // Typical voting machine frequency
+        
+        // Create gain node (volume control) - no fade, full volume
+        const gainNode = audioCtx.createGain();
+        gainNode.gain.setValueAtTime(1.0, audioCtx.currentTime); // Maximum volume
+        
+        // Connect nodes
+        oscillator.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+        
+        // Start and stop oscillator - abrupt stop for sharp beep
+        oscillator.start();
+        oscillator.stop(audioCtx.currentTime + 1.0); // 1 second beep (adjust between 1.0-1.5 as needed)
+    } catch (e) {
+        console.log("Audio error:", e);
+    }
+}
+    
+    // Open tab function
+    function openTab(tabName) {
+      const tabContents = document.getElementsByClassName('tab-content');
+      for (let i = 0; i < tabContents.length; i++) {
+        tabContents[i].classList.remove('active');
+      }
+      
+      const tabs = document.getElementsByClassName('tab');
+      for (let i = 0; i < tabs.length; i++) {
+        tabs[i].classList.remove('active');
+      }
+      
+      document.getElementById(tabName).classList.add('active');
+      event.currentTarget.classList.add('active');
+    }
+    
+    // Start voting process
+    function startVote(candidate) {
+      if (hasVoted) {
+        alert('You have already voted! Please ask admin to reset voting status.');
+        return;
+      }
+      
+      currentAction = 'vote';
+      currentVoteCandidate = candidate;
+      
+      // For voting, we don't need password from regular users
+      castVote(candidate);
+    }
+    
+    // Show password popup for different actions
+    function showPasswordPopup(action) {
+      currentAction = action;
+      document.getElementById('password-input').value = '';
+      
+      // Set appropriate title based on action
+      const title = document.getElementById('popup-title');
+      if (action === 'results') {
+        title.textContent = 'Enter Password to View Results';
+      } else if (action === 'resetVoting') {
+        title.textContent = 'Enter Password to Reset Voting System';
+      } else if (action === 'clearData') {
+        title.textContent = 'Enter Password to Clear All Data';
+      } else if (action === 'admin') {
+        title.textContent = 'Enter Admin Password';
+      } else {
+        title.textContent = 'Enter Password';
+      }
+      
+      document.getElementById('password-popup').classList.add('active');
+    }
+    
+    // Hide password popup
+    function hidePasswordPopup() {
+      document.getElementById('password-popup').classList.remove('active');
+    }
+    
+    // Verify password
+    function verifyPassword() {
+      const password = document.getElementById('password-input').value;
+      const ADMIN_PASSWORD = "ADMIN1234"; // Change this to your desired password
+      
+      if (password === ADMIN_PASSWORD) {
+        if (currentAction === 'results') {
+          // Show results tab
+          openTab('results');
+          updateResults();
+        } else if (currentAction === 'resetVoting') {
+          // Reset voting status only (keep votes)
+          resetVotingStatus();
+        } else if (currentAction === 'clearData') {
+          // Clear all data (votes and voting status)
+          clearVoteData();
+        } else if (currentAction === 'admin') {
+          // Show admin tab
+          openTab('admin');
+        }
+        hidePasswordPopup();
+      } else {
+        alert('Incorrect password!');
+      }
+    }
+    
+    // Cast vote function
+    function castVote(candidate) {
+      // Record vote
+      votes[candidate]++;
+      hasVoted = true;
+      
+      // Save to localStorage
+      localStorage.setItem(`${candidate}Votes`, votes[candidate]);
+      localStorage.setItem('hasVoted', 'true');
+      
+      // Disable vote buttons
+      disableVoteButtons();
+      
+      // Show success message
+      showSuccessMessage();
+      
+      // Update results
+      updateResults();
+    }
+    
+    // Disable vote buttons
+    function disableVoteButtons() {
+      document.getElementById('Edwin-btn').disabled = true;
+      document.getElementById('Edwin-btn').classList.add('voted');
+      document.getElementById('Edwin-btn').textContent = 'Already Voted';
+      
+      document.getElementById('Arathi-btn').disabled = true;
+      document.getElementById('Arathi-btn').classList.add('voted');
+      document.getElementById('Arathi-btn').textContent = 'Already Voted';
+      
+      document.getElementById('John-btn').disabled = true;
+      document.getElementById('John-btn').classList.add('voted');
+      document.getElementById('John-btn').textContent = 'Already Voted';
+      
+      document.getElementById('Pournima-btn').disabled = true;
+      document.getElementById('Pournima-btn').classList.add('voted');
+      document.getElementById('Pournima-btn').textContent = 'Already Voted';
+      
+      document.getElementById('nota-btn').disabled = true;
+      document.getElementById('nota-btn').classList.add('voted');
+      document.getElementById('nota-btn').textContent = 'Already Voted';
+    }
+    
+    // Enable vote buttons
+    function enableVoteButtons() {
+      document.getElementById('Edwin-btn').disabled = false;
+      document.getElementById('Edwin-btn').classList.remove('voted');
+      document.getElementById('Edwin-btn').textContent = 'Vote for Edwin';
+      
+      document.getElementById('Arathi-btn').disabled = false;
+      document.getElementById('Arathi-btn').classList.remove('voted');
+      document.getElementById('Arathi-btn').textContent = 'Vote for Arathi';
+      
+      document.getElementById('John-btn').disabled = false;
+      document.getElementById('John-btn').classList.remove('voted');
+      document.getElementById('John-btn').textContent = 'Vote for John';
+      
+      document.getElementById('Pournima-btn').disabled = false;
+      document.getElementById('Pournima-btn').classList.remove('voted');
+      document.getElementById('Pournima-btn').textContent = 'Vote for Pournima';
+      
+      document.getElementById('nota-btn').disabled = false;
+      document.getElementById('nota-btn').classList.remove('voted');
+      document.getElementById('nota-btn').textContent = 'Vote for NOTA';
+    }
+    
+    // Reset voting status (keep votes)
+    function resetVotingStatus() {
+      hasVoted = false;
+      localStorage.setItem('hasVoted', 'false');
+      enableVoteButtons();
+      alert('Voting system has been reset. Users can now vote again.');
+    }
+    
+    // Clear all vote data
+    function clearVoteData() {
+      votes.Edwin = 0;
+      votes.Arathi = 0;
+      votes.John = 0;
+      votes.Pournima = 0;
+      votes.nota = 0;
+      hasVoted = false;
+      
+      // Clear localStorage
+      localStorage.removeItem('EdwinVotes');
+      localStorage.removeItem('ArathiVotes');
+      localStorage.removeItem('JohnVotes');
+      localStorage.removeItem('PournimaVotes');
+      localStorage.removeItem('notaVotes');
+      localStorage.removeItem('hasVoted');
+      
+      // Enable vote buttons
+      enableVoteButtons();
+      
+      // Update results
+      updateResults();
+      
+      alert('All voting data has been cleared!');
+    }
+    
+    // Update results display
+    function updateResults() {
+      const total = votes.Edwin + votes.Arathi + votes.John + votes.Pournima + votes.nota;
+      
+      document.getElementById('Edwin-votes').textContent = votes.Edwin;
+      document.getElementById('Arathi-votes').textContent = votes.Arathi;
+      document.getElementById('John-votes').textContent = votes.John;
+      document.getElementById('Pournima-votes').textContent = votes.Pournima;
+      document.getElementById('nota-votes').textContent = votes.nota;
+      document.getElementById('total-votes').textContent = total;
+      document.getElementById('total-votes-home').textContent = total;
+      
+      if (total > 0) {
+        const EdwinPercent = Math.round((votes.Edwin / total) * 100);
+        const ArathiPercent = Math.round((votes.Arathi / total) * 100);
+        const JohnPercent = Math.round((votes.John / total) * 100);
+        const PournimaPercent = Math.round((votes.Pournima / total) * 100);
+        const notaPercent = Math.round((votes.nota / total) * 100);
+        
+        document.getElementById('Edwin-progress').style.width = EdwinPercent + '%';
+        document.getElementById('Edwin-progress').textContent = EdwinPercent + '%';
+        
+        document.getElementById('Arathi-progress').style.width = ArathiPercent + '%';
+        document.getElementById('Arathi-progress').textContent = ArathiPercent + '%';
+        
+        document.getElementById('John-progress').style.width = JohnPercent + '%';
+        document.getElementById('John-progress').textContent = JohnPercent + '%';
+        
+        document.getElementById('Pournima-progress').style.width = PournimaPercent + '%';
+        document.getElementById('Pournima-progress').textContent = PournimaPercent + '%';
+        
+        document.getElementById('nota-progress').style.width = notaPercent + '%';
+        document.getElementById('nota-progress').textContent = notaPercent + '%';
+      } else {
+        document.getElementById('Edwin-progress').style.width = '0%';
+        document.getElementById('Edwin-progress').textContent = '0%';
+        document.getElementById('Arathi-progress').style.width = '0%';
+        document.getElementById('Arathi-progress').textContent = '0%';
+        document.getElementById('John-progress').style.width = '0%';
+        document.getElementById('John-progress').textContent = '0%';
+        document.getElementById('Pournima-progress').style.width = '0%';
+        document.getElementById('Pournima-progress').textContent = '0%';
+        document.getElementById('nota-progress').style.width = '0%';
+        document.getElementById('nota-progress').textContent = '0%';
+      }
+    }
+    
+    // Show success message
+    function showSuccessMessage() {
+      const message = document.getElementById('success-message');
+      message.style.display = 'block';
+      
+      // Reset animation by removing and re-adding the element
+      setTimeout(() => {
+        message.style.display = 'none';
+        void message.offsetWidth; // Trigger reflow
+        message.style.display = 'block';
+      }, 3000);
+    }
+  </script>
+</body>
+
+</html>
